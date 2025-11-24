@@ -1,0 +1,26 @@
+@use "../variables" as *;
+
+.navbar {
+  background-color: $bg-dark !important;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+
+  .navbar-brand {
+    color: $primary-color !important;
+    &:hover {
+      color: $accent-color !important;
+    }
+  }
+
+  .nav-link {
+    color: #e5e5e5 !important;
+    &:hover {
+      color: $accent-color !important;
+      transform: translateY(-2px);
+    }
+  }
+
+  .badge {
+    background-color: $primary-color !important;
+    color: #000 !important;
+  }
+}

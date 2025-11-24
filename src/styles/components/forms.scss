@@ -1,0 +1,70 @@
+@use "../variables" as *;
+
+@mixin transform($value) {
+  -webkit-transform: $value;
+  -moz-transform: $value;
+  -ms-transform: $value;
+  transform: $value;
+}
+
+form {
+  background-color: $bg-light; // ahora es gris oscuro
+  padding: 2rem;
+  border-radius: 0.5rem;
+  color: #e5e5e5;
+  border: 1px solid #333;
+  @include transition(all 0.3s);
+
+  input,
+  textarea,
+  select {
+    background-color: #1a1a1a;
+    border: 1px solid #2c2c2c;
+    color: #e5e5e5;
+    padding: 0.75rem;
+    border-radius: 0.4rem;
+    width: 100%;
+    @include transition(all 0.3s);
+
+    &::placeholder {
+      color: #888;
+    }
+
+    &:focus {
+      background-color: #222;
+      border-color: $primary-color;
+      outline: none;
+      @include box-shadow(0 0 6px rgba(0, 200, 83, 0.5));
+    }
+  }
+
+  label {
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+    color: #dcdcdc;
+  }
+
+  button {
+    margin-top: 1rem;
+    background-color: #1a1a1a;
+    color: #e5e5e5;
+    border: 1px solid #2c2c2c;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.4rem;
+    font-weight: 600;
+    cursor: pointer;
+    @include transition(all 0.2s);
+    @include transform(scale(1));
+
+    &:hover {
+      @include transform(scale(1.05));
+      background-color: $primary-color;
+      border-color: $primary-color;
+      color: #000;
+    }
+
+    &:active {
+      @include transform(scale(0.97));
+    }
+  }
+}
